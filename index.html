@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha de Datos - Clínica Estética</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #f3e5f5 50%, #e1f5fe 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            max-width: 600px;
+            width: 100%;
+            padding: 50px 45px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 25px;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="tel"],
+        input[type="number"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        input[type="text"]:hover,
+        input[type="date"]:hover,
+        input[type="tel"]:hover,
+        input[type="number"]:hover {
+            background: white;
+            border-color: #cbd5e0;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        input[type="tel"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #81c784;
+            box-shadow: 0 0 0 3px rgba(129, 199, 132, 0.1);
+            background: white;
+        }
+
+        .checkbox-group {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .checkbox-group label {
+            font-weight: 600;
+            margin-bottom: 14px;
+            color: #2d3748;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .checkbox-item:hover {
+            background: rgba(129, 199, 132, 0.05);
+        }
+
+        .checkbox-item:last-child {
+            margin-bottom: 0;
+        }
+
+        input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: #66bb6a;
+        }
+
+        .checkbox-item span {
+            font-size: 15px;
+            color: #2d3748;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(102, 187, 106, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 187, 106, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .response-message {
+            margin-top: 24px;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .response-message.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #a5d6a7;
+        }
+
+        .response-message.error {
+            background: #ffebee;
+            color: #c62828;
+            border: 2px solid #ef9a9a;
+        }
+
+        .message-content {
+            margin-bottom: 16px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .new-form-btn {
+            background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+
+        .new-form-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 187, 106, 0.4);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .container {
+                padding: 35px 25px;
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .logo {
+                font-size: 40px;
+            }
+        }
+
+        /* Estilos para inputs de fecha en móvil */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            filter: opacity(0.6);
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator:hover {
+            filter: opacity(1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">💆‍♀️</div>
+            <h1>Ficha de Datos</h1>
+            <p class="subtitle">Complete los campos que desee. Ningún campo es obligatorio.</p>
+        </div>
+
+        <form id="registroForm">
+            <!-- H.C (Número de Registro) -->
+            <div class="form-group">
+                <label for="hc">H.C (Número de Registro)</label>
+                <input type="number" id="hc" name="hc" placeholder="Ej: 001234">
+            </div>
+
+            <!-- Nombres y Apellidos -->
+            <div class="form-group">
+                <label for="nombres">Nombres y Apellidos</label>
+                <input type="text" id="nombres" name="nombres" placeholder="Ingrese su nombre completo">
+            </div>
+
+            <!-- Fecha -->
+            <div class="form-group">
+                <label for="fecha">Fecha</label>
+                <input type="date" id="fecha" name="fecha">
+            </div>
+
+            <!-- Tipo de Documento -->
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <label>Tipo de Documento</label>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="dni" name="tipoDocumento" value="DNI">
+                        <span>DNI</span>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="ce" name="tipoDocumento" value="CE">
+                        <span>Carné de Extranjería (CE)</span>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="pasaporte" name="tipoDocumento" value="Pasaporte">
+                        <span>Pasaporte</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Número de Documento -->
+            <div class="form-group">
+                <label for="numeroDocumento">Número de Documento de Identidad</label>
+                <input type="text" id="numeroDocumento" name="numeroDocumento" placeholder="Ej: 12345678">
+            </div>
+
+            <!-- Edad y Fecha de Nacimiento -->
+            <div class="row">
+                <div class="form-group">
+                    <label for="edad">Edad</label>
+                    <input type="number" id="edad" name="edad" placeholder="Ej: 25" min="0" max="120">
+                </div>
+                <div class="form-group">
+                    <label for="fechaNacimiento">Fecha de Nacimiento</label>
+                    <input type="date" id="fechaNacimiento" name="fechaNacimiento">
+                </div>
+            </div>
+
+            <!-- Teléfono -->
+            <div class="form-group">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="Ej: 987654321">
+            </div>
+
+            <!-- Distrito -->
+            <div class="form-group">
+                <label for="distrito">Distrito</label>
+                <input type="text" id="distrito" name="distrito" placeholder="Ej: San Isidro">
+            </div>
+
+            <!-- Ocupación -->
+            <div class="form-group">
+                <label for="ocupacion">Ocupación</label>
+                <input type="text" id="ocupacion" name="ocupacion" placeholder="Ej: Ingeniero">
+            </div>
+
+            <!-- Cómo nos contactó -->
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <label>¿Cómo nos contactó?</label>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="facebook" name="comoContacto" value="Facebook">
+                        <span>Facebook</span>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="instagram" name="comoContacto" value="Instagram">
+                        <span>Instagram</span>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="recomendacion" name="comoContacto" value="Recomendación">
+                        <span>Recomendación</span>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="otros" name="comoContacto" value="Otros">
+                        <span>Otros</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón de Envío -->
+            <button type="submit" class="submit-btn" id="submitBtn">
+                Enviar Formulario
+            </button>
+
+            <!-- Mensaje de Respuesta -->
+            <div class="response-message" id="responseMessage"></div>
+        </form>
+    </div>
+
+    <script>
+        // URL del webhook de Make
+        const WEBHOOK_URL = 'https://hook.us2.make.com/6mbfjr10xlqk2yy66ep859jakhta288j';
+
+        const form = document.getElementById('registroForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const responseMessage = document.getElementById('responseMessage');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Deshabilitar botón y mostrar loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading"></span>Enviando...';
+            responseMessage.style.display = 'none';
+
+            // Recopilar datos del formulario
+            const formData = new FormData(form);
+            
+            // Obtener checkboxes seleccionados
+            const tipoDocumento = Array.from(document.querySelectorAll('input[name="tipoDocumento"]:checked'))
+                .map(cb => cb.value);
+            const comoContacto = Array.from(document.querySelectorAll('input[name="comoContacto"]:checked'))
+                .map(cb => cb.value);
+
+            // Preparar datos para enviar
+            const data = {
+                hc: formData.get('hc') || '',
+                nombres: formData.get('nombres') || '',
+                fecha: formData.get('fecha') || '',
+                tipoDocumento: tipoDocumento.join(', ') || '',
+                numeroDocumento: formData.get('numeroDocumento') || '',
+                edad: formData.get('edad') || '',
+                fechaNacimiento: formData.get('fechaNacimiento') || '',
+                telefono: formData.get('telefono') || '',
+                distrito: formData.get('distrito') || '',
+                ocupacion: formData.get('ocupacion') || '',
+                comoContacto: comoContacto.join(', ') || ''
+            };
+
+            try {
+                // Enviar datos al webhook
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                // Verificar que la respuesta sea exitosa
+                if (!response.ok) {
+                    throw new Error('Error en el servidor');
+                }
+
+                const result = await response.json();
+
+                // Verificar que Make confirmó el guardado exitoso
+                if (result.success) {
+                    responseMessage.className = 'response-message success';
+                    responseMessage.style.display = 'block';
+                    responseMessage.innerHTML = `✅ ${result.message || '¡Registro exitoso! Los datos han sido guardados correctamente en Google Sheets.'}`;
+                    
+                    // Limpiar formulario solo si fue exitoso
+                    form.reset();
+                } else {
+                    throw new Error(result.message || 'Error al guardar los datos');
+                }
+
+            } catch (error) {
+                // Mostrar mensaje de error
+                responseMessage.className = 'response-message error';
+                responseMessage.style.display = 'block';
+                responseMessage.innerHTML = '❌ No se pudieron guardar los datos. Por favor, intenta nuevamente.';
+                console.error('Error:', error);
+            } finally {
+                // Restaurar botón
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Enviar Formulario';
+            }
+        });
+    </script>
+</body>
+</html>
